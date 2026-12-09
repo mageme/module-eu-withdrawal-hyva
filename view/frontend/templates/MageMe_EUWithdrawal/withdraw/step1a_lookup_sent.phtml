@@ -1,0 +1,58 @@
+<?php
+/**
+ * Copyright © MageMe. All rights reserved.
+ * See LICENSE for license terms, or https://mageme.com/license.
+ */
+/**
+ * Hyva theme override of the Check Your Inbox page shown after a guest lookup mailed a confirmation link.
+ * Sizing matches the Step 1a lookup form.
+ *
+ * @var \MageMe\EUWithdrawal\Block\Withdraw\FindOrderForm $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<section class="max-w-2xl mx-auto px-4 py-6 max-sm:px-0 max-sm:py-4">
+    <div class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-sm:border-0 max-sm:rounded-none max-sm:shadow-none max-sm:p-0 max-sm:bg-transparent">
+        <h2 class="text-[22px] font-semibold text-gray-900 leading-tight max-sm:text-[19px]">
+            <?= $escaper->escapeHtml(__('Check Your Inbox')) ?>
+        </h2>
+        <div role="status" class="mt-2 space-y-2 text-[15px] text-gray-600 max-sm:text-[14px]">
+            <p>
+                <?= $escaper->escapeHtml(
+                    __('If the order number and email match an order, we have sent a link to that address.')
+                ) ?>
+            </p>
+            <p>
+                <?= $escaper->escapeHtml(
+                    __('Open the link to continue your withdrawal. The link is valid for 24 hours.')
+                ) ?>
+            </p>
+            <p>
+                <?= /* @noEscape */ strtr($escaper->escapeHtml(__(
+                    'No email after a few minutes? Check the spam folder and the address you typed, or %1contact us%2.'
+                )), [
+                    '%1' => '<a class="font-medium underline whitespace-nowrap" href="'
+                        . $escaper->escapeUrl($block->getSupportUrl()) . '">',
+                    '%2' => '</a>',
+                ]) ?>
+            </p>
+        </div>
+        <a class="mt-6 block w-full rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-center text-[15px]
+                  font-semibold text-gray-700 hover:bg-gray-50 max-sm:py-3 max-sm:text-[16px]"
+           href="<?= $escaper->escapeUrl($block->getUrl('withdraw-contract')) ?>">
+            <?= $escaper->escapeHtml(__('Try Again')) ?>
+        </a>
+    </div>
+
+    <div class="mt-6 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/10 px-4 py-4 text-[15px] text-primary-darker">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-primary"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+        <span><?= $escaper->escapeHtml(__('You have %1 days from the day you received your order to withdraw from the contract without giving a reason.', $block->getWithdrawalPeriodDays())) ?></span>
+    </div>
+
+    <p class="mt-4 text-center text-[14px] text-gray-600">
+        <?= $escaper->escapeHtml(__('Need help finding your order?')) ?>
+        <a class="ml-1 font-medium text-primary hover:underline" href="<?= $escaper->escapeUrl($block->getSupportUrl()) ?>">
+            <?= $escaper->escapeHtml(__('Contact Support')) ?>
+        </a>
+    </p>
+</section>

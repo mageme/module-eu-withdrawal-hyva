@@ -16,9 +16,9 @@ $orders = $block->getOrders();
 ?>
 <section class="max-w-6xl mx-auto px-4 py-6 max-sm:px-0 max-sm:py-4">
     <div class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-sm:border-0 max-sm:rounded-none max-sm:shadow-none max-sm:p-0 max-sm:bg-transparent" x-data="initOrderLoadMore">
-        <h2 class="text-[22px] font-semibold text-gray-900 leading-tight max-sm:text-[19px]"><?= $escaper->escapeHtml(__('Select an order')) ?></h2>
+        <h2 class="text-[22px] font-semibold text-gray-900 leading-tight max-sm:text-[19px]"><?= $escaper->escapeHtml(__('Select an Order')) ?></h2>
         <p class="mt-2 text-[15px] text-gray-600 max-sm:text-[14px]">
-            <?= $escaper->escapeHtml(__('Choose an order from your history to start a return or withdrawal.')) ?>
+            <?= $escaper->escapeHtml(__('Choose an order from your history to start a withdrawal.')) ?>
         </p>
 
         <?php if (empty($orders)): ?>
@@ -27,7 +27,7 @@ $orders = $block->getOrders();
                     <?= $escaper->escapeHtml(__("You don't have any orders eligible for withdrawal. The %1-day withdrawal window runs from the day you received your order.", $block->getWithdrawalPeriodDays())) ?>
                 </p>
                 <a class="mt-4 inline-block text-[15px] font-medium text-primary hover:underline" href="<?= $escaper->escapeUrl($block->getOrderHistoryUrl()) ?>">
-                    <?= $escaper->escapeHtml(__('View all my orders')) ?>
+                    <?= $escaper->escapeHtml(__('View All My Orders')) ?>
                 </a>
             </div>
         <?php else: ?>
@@ -46,7 +46,7 @@ $orders = $block->getOrders();
                                 <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/>
                             </circle>
                         </svg>
-                        <span><?= $escaper->escapeHtml(__('Show more orders')) ?></span>
+                        <span><?= $escaper->escapeHtml(__('Show More Orders')) ?></span>
                     </a>
                 </div>
             <?php endif; ?>
@@ -55,7 +55,7 @@ $orders = $block->getOrders();
 
     <div class="mt-6 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/10 px-4 py-4 text-[15px] text-primary-darker">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-primary"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
-        <span><?= $escaper->escapeHtml(__('You have the right to withdraw from your purchase within %1 days of receiving your order, without giving any reason.', $block->getWithdrawalPeriodDays())) ?></span>
+        <span><?= $escaper->escapeHtml(__('You have %1 days from the day you received your order to withdraw from the contract without giving a reason.', $block->getWithdrawalPeriodDays())) ?></span>
     </div>
 </section>
 <script>

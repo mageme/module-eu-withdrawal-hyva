@@ -40,26 +40,28 @@ $cardState  = $block->getCardState();
         };
         ?>
         <div class="rounded-lg border <?= $escaper->escapeHtmlAttr($cardCls) ?> px-[22px] py-[18px] sm:flex sm:items-center sm:gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white <?= $escaper->escapeHtmlAttr($iconColorCls) ?>" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="11" width="16" height="9" rx="2"/>
-                    <path d="M8 11V7a4 4 0 1 1 8 0v4"/>
-                    <path d="m9.5 15 2 2 3.5-4"/>
-                </svg>
-            </span>
-            <div class="mt-3 grow min-w-0 sm:mt-0">
-                <h3 class="text-[16px] font-semibold leading-snug text-gray-900 mb-1"><?= $escaper->escapeHtml($block->getCardHeading()) ?></h3>
+            <div class="grow min-w-0">
+                <div class="mb-1 flex items-center gap-3">
+                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white <?= $escaper->escapeHtmlAttr($iconColorCls) ?>" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="11" width="16" height="9" rx="2"/>
+                            <path d="M8 11V7a4 4 0 1 1 8 0v4"/>
+                            <path d="m9.5 15 2 2 3.5-4"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-[16px] font-semibold leading-snug text-gray-900"><?= $escaper->escapeHtml($block->getCardHeading()) ?></h3>
+                </div>
                 <?php if ($cardState === 'eligible'): ?>
                     <p class="text-[14px] leading-relaxed text-gray-700">
                         <?php $iso = $block->getDeadlineIsoUtc(); $disp = $block->getDeadlineDisplay(); ?>
                         <?= /* @noEscape */ __(
-                            'You can return this order until %1.',
+                            'You can withdraw from this order until %1.',
                             '<time datetime="' . $escaper->escapeHtmlAttr((string) $iso) . '" class="font-semibold">' . $escaper->escapeHtml((string) $disp) . '</time>',
                         ) ?>
                         <span class="ml-1 text-[12px] text-gray-500"><?= $escaper->escapeHtml(__('(Art. 11a Directive 2011/83/EU)')) ?></span>
                     </p>
                     <p class="mt-1 text-[13px] text-gray-500">
-                        <?= $escaper->escapeHtml(__('Submit a withdrawal request to start the refund process.')) ?>
+                        <?= $escaper->escapeHtml(__('Submit a withdrawal request by this date.')) ?>
                     </p>
                 <?php elseif ($cardState === 'eligible_pending'): ?>
                     <p class="text-[14px] leading-relaxed text-gray-700"><?= $escaper->escapeHtml($block->getCardMessage()) ?>
@@ -88,7 +90,7 @@ $cardState  = $block->getCardState();
                 <div class="mt-4 sm:mt-0 sm:shrink-0">
                     <a class="inline-flex items-center justify-center rounded-md bg-primary px-[22px] py-[10px] text-[14px] font-semibold leading-snug text-white whitespace-nowrap hover:bg-primary-darker"
                        href="<?= $escaper->escapeUrl($block->getStartUrl()) ?>">
-                        <?= $escaper->escapeHtml(__('Start withdrawal')) ?>
+                        <?= $escaper->escapeHtml(__('Start Withdrawal')) ?>
                     </a>
                 </div>
             <?php endif; ?>
@@ -98,7 +100,7 @@ $cardState  = $block->getCardState();
     <?php if ($requests !== []): ?>
         <div class="rounded-lg border border-gray-200 bg-white px-5 py-4 shadow-sm">
             <header class="flex items-baseline gap-1.5 border-b border-gray-200 pb-3 mb-2">
-                <span class="text-[15px] font-semibold text-gray-900"><?= $escaper->escapeHtml(__('Your withdrawal requests')) ?></span>
+                <span class="text-[15px] font-semibold text-gray-900"><?= $escaper->escapeHtml(__('Your Withdrawal Requests')) ?></span>
                 <span class="text-[14px] text-gray-500">(<?= (int) count($requests) ?>)</span>
             </header>
             <ul>
@@ -138,7 +140,7 @@ $cardState  = $block->getCardState();
                                     <button type="button"
                                             class="inline-flex items-center rounded-md border border-gray-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold leading-snug text-gray-700 hover:border-gray-300 hover:text-red-600"
                                             @click="confirmId = <?= (int) $rid ?>; confirmMsg = '<?= $escaper->escapeJs($block->getCancelConfirmMessage($request)) ?>';">
-                                        <?= $escaper->escapeHtml(__('Cancel withdrawal')) ?>
+                                        <?= $escaper->escapeHtml(__('Cancel Withdrawal')) ?>
                                     </button>
                                 <?php endif; ?>
                             </span>
@@ -208,12 +210,12 @@ $cardState  = $block->getCardState();
                 <p class="text-[14px] leading-relaxed text-gray-800" x-text="confirmMsg"></p>
                 <div class="mt-4 flex justify-end gap-2">
                     <button type="button" class="rounded-md border border-gray-300 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-gray-700 hover:bg-gray-50" @click="confirmId = null">
-                        <?= $escaper->escapeHtml(__('Keep it')) ?>
+                        <?= $escaper->escapeHtml(__('Keep It')) ?>
                     </button>
                     <button type="button"
                             class="rounded-md bg-red-600 px-3.5 py-1.5 text-[13px] font-semibold text-white hover:bg-red-700"
                             @click="document.getElementById('mm-eu-w-cancel-rid').value = confirmId; document.getElementById('mm-eu-w-cancel-form').submit();">
-                        <?= $escaper->escapeHtml(__('Yes, cancel')) ?>
+                        <?= $escaper->escapeHtml(__('Yes, Cancel')) ?>
                     </button>
                 </div>
             </div>

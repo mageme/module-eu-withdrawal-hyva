@@ -10,7 +10,7 @@
 
 Hyva theme companion for [`mageme/module-eu-withdrawal`](https://github.com/mageme/module-eu-withdrawal). Re-renders the storefront-facing withdrawal flow with the Hyva design system. Install it when your storefront runs on a Hyva theme.
 
-**[Documentation](https://docs.mageme.com)** · **[Base module](https://github.com/mageme/module-eu-withdrawal)** · **[Get Pro features](https://mageme.com/magento-2-withdrawal-button-extension.html)**
+**[Documentation](https://eu-withdrawal.docs.mageme.com/get-started/installation#packages-for-a-hyv-storefront)** · **[Base module](https://github.com/mageme/module-eu-withdrawal)** · **[Get Pro features](https://mageme.com/magento-2-withdrawal-button-extension.html)**
 
 ---
 
@@ -19,8 +19,7 @@ Hyva theme companion for [`mageme/module-eu-withdrawal`](https://github.com/mage
 Hyva-native rendering for the customer-facing parts of the base module:
 
 - **Withdrawal flow** at `/withdraw-contract/` — the guided flow (find order → select items → review & confirm) for both the guest lookup and the logged-in order picker.
-- **Customer account** — the "Withdrawal requests" section.
-- **Sales order view** — the "Start return" button and active-withdrawal banner.
+- **Order view** — the "Your Withdrawal Requests" section, the "Start Withdrawal" button and the active-withdrawal banner.
 
 Tailwind utility classes and a single Alpine component replace the base module's KnockoutJS. **No compliance behaviour is added or removed** — this is purely a theme-rendering layer.
 
@@ -56,12 +55,12 @@ Need a feature an extension doesn't cover, or a bespoke Magento build? MageMe ta
 
 ## Support
 
-- Documentation: [docs.mageme.com](https://docs.mageme.com)
+- Documentation: [eu-withdrawal.docs.mageme.com](https://eu-withdrawal.docs.mageme.com/get-started/installation#packages-for-a-hyv-storefront)
 - Bug reports and feature requests: [GitHub Issues](https://github.com/mageme/module-eu-withdrawal-hyva/issues)
 
 ## Disclaimer
 
-This is a **technical theme-compatibility shim** — it re-implements the flow in Alpine + Tailwind and adds or removes no compliance functionality. The merchant is responsible for verifying the flow renders correctly under their Hyva theme and version before going to production. See the base module's [full disclaimer](https://docs.mageme.com).
+This is a **technical theme-compatibility shim** — it re-implements the flow in Alpine + Tailwind and adds or removes no compliance functionality. The merchant is responsible for verifying the flow renders correctly under their Hyva theme and version before going to production. See the base module's [full disclaimer](https://eu-withdrawal.docs.mageme.com/get-started/installation#packages-for-a-hyv-storefront).
 
 ## License
 
