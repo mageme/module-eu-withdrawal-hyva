@@ -460,6 +460,7 @@ $isSelectionEditable = !$isFullOrder && !$noEligibleItems;
                                                     <input type="number"
                                                            class="mm-euw-qty__input min-w-0 flex-1 border-0 bg-transparent text-center text-[16px] focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none max-sm:h-9"
                                                            :value="qtyOf(row.id)"
+                                                           :aria-label="boot.i18n.qtyPrefix + row.name"
                                                            min="0"
                                                            :max="row.remaining"
                                                            :disabled="!canEditQty(row)"

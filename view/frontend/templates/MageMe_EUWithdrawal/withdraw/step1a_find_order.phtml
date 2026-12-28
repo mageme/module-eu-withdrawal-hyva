@@ -8,20 +8,9 @@
  * Sizing aligned with steps 1b/2/4: 22px heading, 15px subtitle/notice,
  * 14px field labels, 13px hints, 28px card padding, 15px submit button.
  *
- * reCAPTCHA is rendered via the Hyva-native ViewModel for the
- * `mageme_eu_withdrawal_lookup` config key. Form is POST so the v3
- * token (and form_key) are not exposed via URL/Referer/server logs.
- *
  * @var \MageMe\EUWithdrawal\Block\Withdraw\FindOrderForm $block
  * @var \Magento\Framework\Escaper $escaper
- * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
- * @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp
  */
-
-use Hyva\Theme\ViewModel\ReCaptcha as ReCaptchaViewModel;
-
-$recaptcha = $viewModels->require(ReCaptchaViewModel::class);
-$recaptchaInputHtml = $recaptcha ? trim($recaptcha->getInputHtml('mageme_eu_withdrawal_lookup')) : '';
 ?>
 <section class="max-w-2xl mx-auto px-4 py-6 max-sm:px-0 max-sm:py-4">
     <div class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-sm:border-0 max-sm:rounded-none max-sm:shadow-none max-sm:p-0 max-sm:bg-transparent">
@@ -30,52 +19,7 @@ $recaptchaInputHtml = $recaptcha ? trim($recaptcha->getInputHtml('mageme_eu_with
             <?= $escaper->escapeHtml(__('Enter the details you used during checkout to start a withdrawal.')) ?>
         </p>
 
-        <?php if ($block->isLookupFailed()): ?>
-            <div role="alert" class="mt-4 rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-[14px] text-red-800">
-                <?= $escaper->escapeHtml(__('We could not find an order matching that email. Double-check your order number and email address.')) ?>
-                <?= /* @noEscape */ strtr($escaper->escapeHtml($block->getLookupFailureHint()), [
-                    '%1' => '<a class="font-medium underline" href="' . $escaper->escapeUrl($block->getSupportUrl()) . '">',
-                    '%2' => '</a>',
-                ]) ?>
-            </div>
-        <?php endif; ?>
-        <?php if ($block->isLookupThrottled()): ?>
-            <div role="alert" class="mt-4 rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-[14px] text-red-800">
-                <?= $escaper->escapeHtml(__('Too many attempts from your connection. Please try again later or contact us.')) ?>
-            </div>
-        <?php endif; ?>
-
-        <form id="mm-eu-w-lookup-form"
-              class="mt-6 space-y-5"
-              method="post"
-              action="<?= $escaper->escapeUrl($block->getFormAction()) ?>"
-              x-data="mmEuwLookupForm()"
-              @submit.prevent="submitForm()">
-            <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
-            <div>
-                <label for="mm-eu-w-order-id" class="block text-[14px] font-medium text-gray-800"><?= $escaper->escapeHtml(__('Order Number')) ?></label>
-                <input id="mm-eu-w-order-id" type="text" name="order_id" required
-                       class="mt-1.5 block w-full rounded-md border-gray-300 text-[15px] shadow-sm focus:border-primary focus:ring-primary"
-                       placeholder="<?= $escaper->escapeHtmlAttr(__('e.g. 12345')) ?>">
-                <p class="mt-1 text-[13px] text-gray-500"><?= $escaper->escapeHtml(__('You can find this in your order confirmation email.')) ?></p>
-            </div>
-            <div>
-                <label for="mm-eu-w-email" class="block text-[14px] font-medium text-gray-800"><?= $escaper->escapeHtml(__('Email Address')) ?></label>
-                <input id="mm-eu-w-email" type="email" name="email" required
-                       class="mt-1.5 block w-full rounded-md border-gray-300 text-[15px] shadow-sm focus:border-primary focus:ring-primary"
-                       placeholder="<?= $escaper->escapeHtmlAttr(__('you@example.com')) ?>">
-                <p class="mt-1 text-[13px] text-gray-500"><?= $escaper->escapeHtml(__('Must match the email used for the order.')) ?> <?= $escaper->escapeHtml(__("We'll confirm receipt of your withdrawal at this address.")) ?></p>
-            </div>
-            <button type="submit" class="w-full rounded-lg bg-primary px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm hover:bg-primary-darker max-sm:py-3 max-sm:text-[16px]">
-                <?= $escaper->escapeHtml(__('Find My Order')) ?>
-            </button>
-            <?php if ($recaptchaInputHtml !== ''): ?>
-                <div class="flex justify-center pt-2">
-                    <?= /* @noEscape */ $recaptchaInputHtml ?>
-                </div>
-            <?php endif; ?>
-        </form>
-        <?= /* @noEscape */ $recaptcha ? $recaptcha->getLegalNoticeHtml('mageme_eu_withdrawal_lookup') : '' ?>
+        <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('MageMe_EUWithdrawal::withdraw/find_order_form.phtml')) ?>
     </div>
 
     <div class="mt-6 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/10 px-4 py-4 text-[15px] text-primary-darker">
@@ -90,23 +34,3 @@ $recaptchaInputHtml = $recaptcha ? trim($recaptcha->getInputHtml('mageme_eu_with
         </a>
     </p>
 </section>
-
-<script>
-    'use strict';
-    function mmEuwLookupForm() {
-        return {
-            errors: 0,
-            hasCaptchaToken: 0,
-            submitForm() {
-                // Do not rename $form, the variable is expected to be declared in the recaptcha output.
-                const $form = document.querySelector('#mm-eu-w-lookup-form');
-                <?= /* @noEscape */ $recaptcha ? $recaptcha->getValidationJsHtml('mageme_eu_withdrawal_lookup') : '' ?>
-
-                if (this.errors === 0) {
-                    $form.submit();
-                }
-            }
-        };
-    }
-</script>
-<?php isset($hyvaCsp) && $hyvaCsp->registerInlineScript() ?>

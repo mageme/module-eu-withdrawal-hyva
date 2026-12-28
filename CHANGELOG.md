@@ -1,3 +1,8 @@
+## 1.2.1
+
++ New: Signed-in customers can find an order they placed as a guest by its order number and email, in a form below the order list on the storefront withdrawal page; the form appears with EU Withdrawal 1.3.1 or later
+- Fix: Quantity fields on the storefront withdrawal form having no name for screen readers
+
 ## 1.2.0
 
 + New: On phones, the item step of the storefront withdrawal form keeps Total Refund and the Continue to Review button in a bar at the bottom of the screen
